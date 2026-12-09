@@ -1,5 +1,7 @@
 const express = require("express");
-require("dotenv").config({ path: "../.env" });
+require("dotenv").config({
+  path: require("path").resolve(__dirname, "../.env"),
+});
 
 const mongoose = require("mongoose");
 const cors = require("cors");
