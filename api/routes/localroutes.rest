@@ -1,0 +1,36 @@
+GET http://localhost:6000/api/sneakers
+
+###
+
+GET http://localhost:6000/api/sneakers/6b187cc190b7c98f40068157
+
+###
+
+POST http://localhost:6000/api/sneakers/
+Content-Type: application/json
+
+
+{
+    "sneaker_id": 1,
+    "brand": "new balance",
+    "model": "speed race 1",
+    "retail_price": 100.00
+}
+
+###
+
+PATCH http://localhost:6000/api/sneakers/6b187b4b90b7c98f40068154
+Content-Type: application/json
+
+{
+    "sneaker_id": 0,
+    "brand": "",
+    "model": "",
+    "retail_price": 0.00
+    
+    }
+
+###
+
+DELETE http://localhost:6000/api/sneakers/6b18ad85aacb664c2c0c6a3a
+
