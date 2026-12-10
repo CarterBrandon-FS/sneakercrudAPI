@@ -1,0 +1,79 @@
+/* SEARCH CSS */
+
+.search-container {
+  padding: 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.search-container h1 {
+  color: #00e5ff;
+  margin-bottom: 20px;
+}
+
+.search-bar {
+  width: 100%;
+  max-width: 600px;
+  padding: 15px;
+  font-size: 1.1rem;
+  background-color: #1a1a1a;
+  border: 1px solid #444;
+  color: white;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  transition: border-color 0.3s ease;
+}
+
+.search-bar:focus {
+  outline: none;
+  border-color: #00e5ff;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
+}
+
+.small {
+  color: #888;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+}
+
+/* The grid of results */
+.sneaker-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.card {
+  background-color: #1a1a1a;
+  border: 1px solid #333;
+  padding: 20px;
+  border-radius: 8px;
+  min-width: 250px;
+  flex: 1;
+  transition: border-color 0.3s ease;
+}
+
+.card:hover {
+  border-color: #00e5ff;
+}
+
+.card .brand {
+  color: #00e5ff;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: bold;
+}
+
+.card h3 {
+  color: #fff;
+  margin: 10px 0;
+  font-size: 1.5rem;
+}
+
+.card .price {
+  color: #ccff00;
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
