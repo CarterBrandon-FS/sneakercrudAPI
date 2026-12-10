@@ -1,0 +1,118 @@
+/* DASHBOARD CSS */
+
+.dashboard-container {
+  padding: 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.dashboard-container h1 {
+  color: #ccff00;
+  margin-bottom: 30px;
+}
+
+/* The form styling */
+.sneaker-form {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+  background-color: #1a1a1a;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  flex-wrap: wrap;
+}
+
+.sneaker-form input {
+  padding: 12px;
+  border: 1px solid #444;
+  border-radius: 4px;
+  flex: 1;
+  min-width: 150px;
+  background-color: #0a0a0a;
+  color: #fff;
+  font-family: inherit;
+}
+
+.sneaker-form input:focus {
+  outline: none;
+  border-color: #ccff00;
+  box-shadow: 0 0 5px rgba(0, 229, 255, 0.3);
+}
+
+.sneaker-form button {
+  padding: 12px 24px;
+  background-color: #ccff00;
+  color: #000;
+  font-weight: bold;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.sneaker-form button:hover {
+  background-color: #8db100;
+}
+
+/* The list of sneakers */
+.sneaker-list {
+  list-style: none;
+  padding: 0;
+}
+
+.sneaker-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background-color: #1a1a1a;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  transition: border-color 0.2s ease;
+}
+
+.sneaker-item:hover {
+  border-color: #ccff00;
+}
+
+.sneaker-item strong {
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+.sneaker-item div {
+  color: #b0b0b0;
+}
+
+/* The Edit and Delete buttons */
+.sneaker-actions button {
+  margin-left: 10px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.2s ease;
+}
+
+.btn-edit {
+  background-color: #333;
+  color: #00e5ff;
+  border: 1px solid #00e5ff;
+}
+
+.btn-edit:hover {
+  background-color: #00e5ff;
+  color: #000;
+}
+
+.btn-delete {
+  background-color: #ff3333;
+  color: #fff;
+}
+
+.btn-delete:hover {
+  background-color: #cc0000;
+}

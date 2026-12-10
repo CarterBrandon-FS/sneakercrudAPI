@@ -1,0 +1,95 @@
+.home {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 20px;
+  min-height: 70vh; /* Keeps it centered on the page */
+}
+
+.home h1 {
+  font-size: 3.5rem;
+  margin-bottom: 20px;
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+.neon-yellow {
+  color: #ccff00;
+  text-shadow: 0 0 15px rgba(204, 255, 0, 0.6);
+}
+
+.home p {
+  font-size: 1.2rem;
+  color: #b0b0b0;
+  margin-bottom: 40px;
+  max-width: 600px;
+}
+
+/* The Stats Card */
+.stats {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 50px;
+}
+
+.stat {
+  background-color: #1a1a1a;
+  border: 1px solid #333;
+  padding: 30px 50px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.3s ease;
+}
+
+.stat:hover {
+  border-color: #00e5ff;
+}
+
+.stat h2 {
+  font-size: 3rem;
+  color: #00e5ff;
+  margin: 0;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+}
+
+.stat p {
+  margin: 5px 0 0 0;
+  font-size: 1rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* The Buttons */
+.btn {
+  display: inline-block;
+  padding: 15px 35px;
+  background-color: #00e5ff;
+  color: #000;
+  font-weight: bold;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  margin: 10px;
+  transition: all 0.3s ease;
+  border: 2px solid #ccff00;
+}
+
+.btn:hover {
+  background-color: #ccff00;
+  box-shadow: 0 0 15px rgba(225, 255, 0, 0.5);
+  transform: translateY(-2px);
+  color: #000000;
+}
+
+/* The outline button (for the search link) */
+.btn.outline {
+  background-color: transparent;
+  color: #ccff00;
+}
+
+.btn.outline:hover {
+  background-color: #ccff00;
+  color: #000;
+}

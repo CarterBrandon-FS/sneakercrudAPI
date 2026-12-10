@@ -1,0 +1,39 @@
+/* FOOTER CSS */
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background-color: transparent;
+}
+
+.footer-logo {
+  font-size: 36px;
+  font-weight: bold;
+  font-style: italic;
+}
+
+.footer-logo span {
+  color: #00e5ff;
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-link a {
+  color: #f3f9c5;
+  font-weight: 600;
+}
+
+.footer-links a:hover {
+  color: #ccff00;
+  text-shadow: 0 0 8px rgba(215, 240, 27);
+}
+
+.footer-logo .neon-yellow {
+  color: #ccff00 !important;
+  text-shadow: 0 0 10px rgba(204, 255, 0, 0.8);
+}
