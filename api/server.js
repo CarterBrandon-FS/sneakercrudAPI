@@ -26,9 +26,9 @@ app.use("/api/sneakers", sneakerRouter);
 
 app.use(express.static(path.join(__dirname, "../reactjs/build")));
 
-// app.get("/", (req, res) => {
-//   res.sendFile(path.join(__dirname, "../reactjs/build", "/index.html"));
-// });
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "../reactjs/build", "/index.html"));
+});
 
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
