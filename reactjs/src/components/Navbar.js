@@ -4,9 +4,9 @@ import "../styles/Navbar.css";
 function Navbar() {
   return (
     <nav className="navbar">
-      <div className="navbar-logo">
+      <Link to="/home" className="navbar-logo">
         SNEAKERS-<span className="neon-yellow">R</span>-US
-      </div>
+      </Link>
       <div className="navbar-links">
         <Link to="/home">Home</Link>
         <Link to="/dashboard">Dashboard</Link>

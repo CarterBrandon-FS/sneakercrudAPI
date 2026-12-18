@@ -20,7 +20,7 @@ function Home() {
   return (
     <div className="home">
       <h1>
-        Welcome to <span className="neon-yellow">Sneaker Vault</span>
+        Welcome to your <span className="neon-yellow">Sneaker Vault</span>
       </h1>
       <p>Keep track of every pair in your collection.</p>
 
