@@ -9,9 +9,7 @@ import {
   Alert,
   ScrollView,
 } from "react-native";
-
-const API_URL =
-  "https://sneakercrud-api-06ef40413686.herokuapp.com/api/sneakers";
+import { API_BASE, authHeader } from "../services/api";
 
 export default function DashboardScreen() {
   const [sneakers, setSneakers] = useState([]);
@@ -29,32 +27,72 @@ export default function DashboardScreen() {
 
   const fetchSneakers = async () => {
     try {
-      const res = await fetch(API_URL);
+      const headers = (await authHeader()) as Record<string, string>;
+      const res = await fetch(`${API_BASE}/sneakers`, { headers });
+      if (!res.ok) {
+        Alert.alert("Fetch Failed", `Status ${res.status}`);
+        return;
+      }
       const data = await res.json();
       setSneakers(data);
     } catch (error) {
-      Alert.alert("Error", "Failed to fetch sneakers");
+      console.log("Fetch sneakers error:", error);
+      Alert.alert("Error", String(error));
     }
   };
 
   const handleSubmit = async () => {
-    const method = editingId ? "PATCH" : "POST";
-    const url = editingId ? `${API_URL}/${editingId}` : API_URL;
+    try {
+      const auth = (await authHeader()) as Record<string, string>;
+      const headers: Record<string, string> = {
+        "Content-Type": "application/json",
+        ...auth,
+      };
+      const method = editingId ? "PATCH" : "POST";
+      const url = editingId
+        ? `${API_BASE}/sneakers/${editingId}`
+        : `${API_BASE}/sneakers`;
 
-    await fetch(url, {
-      method,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(formData),
-    });
+      const res = await fetch(url, {
+        method,
+        headers,
+        body: JSON.stringify({
+          sneaker_id: Number(formData.sneaker_id),
+          brand: formData.brand,
+          model: formData.model,
+          retail_price: Number(formData.retail_price),
+        }),
+      });
 
-    setFormData({ sneaker_id: "", brand: "", model: "", retail_price: "" });
-    setEditingId(null);
-    fetchSneakers();
+      if (!res.ok) {
+        const text = await res.text();
+        Alert.alert(
+          "Save Failed",
+          `Status ${res.status}: ${text.slice(0, 150)}`,
+        );
+        return;
+      }
+
+      setFormData({ sneaker_id: "", brand: "", model: "", retail_price: "" });
+      setEditingId(null);
+      fetchSneakers();
+    } catch (error) {
+      console.log("Save error:", error);
+      Alert.alert("Error", String(error));
+    }
   };
 
   const handleDelete = async (id: any) => {
-    await fetch(`${API_URL}/${id}`, { method: "DELETE" });
-    fetchSneakers();
+    try {
+      const headers = (await authHeader()) as Record<string, string>;
+      await fetch(`${API_BASE}/sneakers/${id}`, {
+        method: "DELETE",
+        headers,
+      });
+      fetchSneakers();
+    } catch (error) {
+      Alert.alert("Delete Error", String(error));
+    }
   };
 
   const handleEdit = (sneaker: any) => {
@@ -148,13 +186,18 @@ const styles = StyleSheet.create({
     paddingTop: 60,
     paddingHorizontal: 20,
   },
+
   header: {
     fontSize: 32,
     fontWeight: "bold",
     color: "#00e5ff",
     marginBottom: 20,
   },
-  form: { marginBottom: 30 },
+
+  form: {
+    marginBottom: 30,
+  },
+
   input: {
     backgroundColor: "#1a1a1a",
     color: "#fff",
@@ -164,13 +207,20 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#333",
   },
+
   button: {
     backgroundColor: "#00e5ff",
     padding: 15,
     borderRadius: 8,
     alignItems: "center",
   },
-  buttonText: { color: "#000", fontWeight: "bold", fontSize: 16 },
+
+  buttonText: {
+    color: "#000",
+    fontWeight: "bold",
+    fontSize: 16,
+  },
+
   card: {
     backgroundColor: "#1a1a1a",
     padding: 20,
@@ -179,15 +229,33 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#333",
   },
+
   brand: {
     color: "#00e5ff",
     fontSize: 14,
     fontWeight: "bold",
     textTransform: "uppercase",
   },
-  model: { color: "#fff", fontSize: 20, fontWeight: "bold", marginVertical: 5 },
-  price: { color: "#ccff00", fontSize: 18, fontWeight: "bold" },
-  actions: { flexDirection: "row", marginTop: 15, gap: 10 },
+
+  model: {
+    color: "#fff",
+    fontSize: 20,
+    fontWeight: "bold",
+    marginVertical: 5,
+  },
+
+  price: {
+    color: "#ccff00",
+    fontSize: 18,
+    fontWeight: "bold",
+  },
+
+  actions: {
+    flexDirection: "row",
+    marginTop: 15,
+    gap: 10,
+  },
+
   editBtn: {
     backgroundColor: "#333",
     padding: 10,
@@ -197,6 +265,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#00e5ff",
   },
+
   deleteBtn: {
     backgroundColor: "#ff3333",
     padding: 10,
@@ -204,5 +273,9 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
   },
-  actionText: { color: "#fff", fontWeight: "bold" },
+
+  actionText: {
+    color: "#fff",
+    fontWeight: "bold",
+  },
 });

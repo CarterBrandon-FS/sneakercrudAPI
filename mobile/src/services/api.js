@@ -17,9 +17,8 @@ export const removeToken = async () => {
 
 export const authHeader = async () => {
   const token = await getToken();
-  return token
-    ? {
-        Authorization: token,
-      }
-    : {};
+  if (token) {
+    return { Authorization: token };
+  }
+  return {};
 };
