@@ -12,8 +12,13 @@ function Dashboard() {
   const [editingId, setEditingId] = useState(null);
   const [error, setError] = useState(null);
 
-  // Using the proxy we set up in package.json
+  // Use the proxy in reactjs/package.json
   const API_URL = "/api/sneakers";
+
+  const authHeaders = () => {
+    const token = localStorage.getItem("token");
+    return token ? { Authorization: token } : {};
+  };
 
   useEffect(() => {
     fetchSneakers();
@@ -22,9 +27,16 @@ function Dashboard() {
   const fetchSneakers = async () => {
     try {
       console.log("Fetching all sneakers from the API...");
-      const res = await fetch(API_URL);
-      const data = await res.json();
+      const res = await fetch(API_URL, {
+        headers: authHeaders(),
+      });
 
+      if (!res.ok) {
+        setError("You must be logged in to view sneakers");
+        return;
+      }
+
+      const data = await res.json();
       console.log("Data received from database:", data);
       setSneakers(data);
     } catch (err) {
@@ -36,11 +48,16 @@ function Dashboard() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
+      const headers = {
+        "Content-Type": "application/json",
+        ...authHeaders(),
+      };
+
       if (editingId) {
         console.log(`Updating sneaker ID: ${editingId} with data:`, formData);
         await fetch(`${API_URL}/${editingId}`, {
           method: "PATCH",
-          headers: { "Content-Type": "application/json" },
+          headers,
           body: JSON.stringify(formData),
         });
         console.log("Sneaker updated successfully!");
@@ -48,7 +65,7 @@ function Dashboard() {
         console.log("Creating new sneaker with data:", formData);
         await fetch(API_URL, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers,
           body: JSON.stringify(formData),
         });
         console.log("Sneaker created successfully!");
@@ -56,7 +73,7 @@ function Dashboard() {
 
       setFormData({ sneaker_id: "", brand: "", model: "", retail_price: "" });
       setEditingId(null);
-      fetchSneakers(); // Refresh the list
+      fetchSneakers();
     } catch (err) {
       console.error("Error saving sneaker:", err);
       setError("Failed to save sneaker");
@@ -66,9 +83,12 @@ function Dashboard() {
   const handleDelete = async (id) => {
     try {
       console.log(`Deleting sneaker with ID: ${id}`);
-      await fetch(`${API_URL}/${id}`, { method: "DELETE" });
+      await fetch(`${API_URL}/${id}`, {
+        method: "DELETE",
+        headers: authHeaders(),
+      });
       console.log("Sneaker deleted successfully!");
-      fetchSneakers(); // Refresh the list
+      fetchSneakers();
     } catch (err) {
       console.error("Error deleting sneaker:", err);
       setError("Failed to delete sneaker");

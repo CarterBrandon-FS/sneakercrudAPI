@@ -2,7 +2,7 @@ import axios from "axios";
 
 const API_BASE =
   process.env.NODE_ENV === "development"
-    ? "http://localhost:6000/api"
+    ? "http://localhost:5000/api"
     : process.env.REACT_APP_BASE_URL ||
       "https://sneakercrud-api-06ef40413686.herokuapp.com/api";
 
